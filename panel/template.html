@@ -888,6 +888,8 @@ const RECORDED = /*RECORDED*/[];
   const setGate = (i) => { if (Number(i.distance_m) === 2 || Number(i.distance_m) === 5) st.dist = Number(i.distance_m); const l = Number(i.limit_percent); if (l >= 1 && l <= 60) st.limit = l / 100; if (["ALL", "VISIBLE", "ESTIMATED"].includes(i.flag)) st.scope = i.flag; save(); };
   const reportQueue = [];
   const tools = [
+    { name: "run_totals", description: "The whole run in one row, the same figures the dashboard tiles show: games, positions compared, median gap in metres, percent of all positions more than 2 m and 5 m apart, and the percent more than 5 m apart among the positions PFF marks ESTIMATED. Use it for any question about an overall or headline figure.",
+      execute: () => ({ games: games.length, positions_compared: T.n, median_gap_m: r1(T.median_m), pct_over_2m: r1(100 * T.over2), pct_over_5m: r1(100 * T.over5), pct_over_5m_pff_estimated: r1(100 * T.est_over5) }) },
     { name: "list_games", description: "Every game in this run: id, positions compared, median and 90th-percentile gap in metres, percent of positions more than 2 m and 5 m apart (95% interval), split by PFF's flag.", execute: () => games.map(gv) },
     { name: "game_detail", description: "One game's figures and its worst review moments (rank 1 = worst). Input: game id from list_games.",
       inputSchema: { type: "object", properties: { id: { type: "string" } }, required: ["id"] },
